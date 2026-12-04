@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The LibCloud - Perpustakaan Fakultas Informatika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <style>
+        :root {
+            --bg-page: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --border-card: #DEE2E6;
+            --primary-blue: #0D6EFD;
+            --secondary-gray: #6C757D;
+            --success-green: #198754;
+            --warning-amber: #FFC107;
+            --danger-red: #DC3545;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+        }
+
+        .lib-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .auth-card-accent {
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .kpi-card {
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .kpi-card-primary {
+            border-left-color: var(--primary-blue);
+        }
+
+        .kpi-card-success {
+            border-left-color: var(--success-green);
+        }
+
+        .kpi-card-warning {
+            border-left-color: var(--warning-amber);
+        }
+
+        .navbar-libcloud {
+            background-color: var(--primary-blue);
+        }
+
+        .nav-tabs .nav-link {
+            color: #495057;
+            font-weight: 500;
+            border: 1px solid transparent;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-blue);
+            background-color: var(--bg-card);
+            border-color: var(--border-card) var(--border-card) var(--bg-card);
+            border-top: 3px solid var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-gray);
+            border-color: var(--secondary-gray);
+        }
+
+        .btn-success {
+            background-color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-amber);
+            border-color: var(--warning-amber);
+            color: #212529;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-red);
+            border-color: var(--danger-red);
+        }
+
+        .badge-ec2 {
+            background-color: var(--success-green);
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .badge-aktif,
+        .badge-dikembalikan {
+            background-color: var(--success-green);
+            color: #FFFFFF;
+        }
+
+        .badge-dipinjam {
+            background-color: var(--warning-amber);
+            color: #212529;
+        }
+
+        .table th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #495057;
+            background-color: #F8F9FA;
+            border-bottom-color: var(--border-card);
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- VIEW 1: LOGIN PAGE -->
+    <div id="view-login" class="container py-5 d-flex align-items-center justify-content-center min-vh-100">
+        <div class="lib-card auth-card-accent rounded-3 p-4 w-100" style="max-width: 420px;">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold mb-1" style="color: #0D6EFD;">The LibCloud</h3>
+                <p class="text-muted mb-0">Perpustakaan Fakultas Informatika</p>
+            </div>
+
+            <div id="login-alert" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="login-identifier" class="form-label fw-medium">Email / NIM</label>
+                    <input type="text" class="form-control" id="login-identifier" placeholder="Masukkan Email atau NIM"
+                        required />
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="form-label fw-medium">Password</label>
+                    <input type="password" class="form-control" id="login-password" placeholder="Masukkan Password"
+                        required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">Login</button>
+            </form>
+
+            <div class="text-center mt-3 small">
+                <span class="text-muted">Belum punya akun?</span>
+                <button type="button" id="link-to-register"
+                    class="btn btn-link p-0 align-baseline text-decoration-none fw-semibold"
+                    style="color: #0D6EFD;">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 2: REGISTER PAGE -->
+    <div id="view-register" class="container py-5 d-none align-items-center justify-content-center min-vh-100">
+        <div class="lib-card auth-card-accent rounded-3 p-4 w-100" style="max-width: 640px;">
+            <div class="text-center mb-4">
+                <h4 class="fw-bold mb-1" style="color: #0D6EFD;">The LibCloud - Perpustakaan Fakultas Informatika</h4>
+                <p class="text-muted mb-0">Registrasi Akun Baru</p>
+            </div>
+
+            <div id="register-alert" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+            <form id="register-form">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="reg-nim" class="form-label fw-medium">NIM / NIP</label>
+                        <input type="text" class="form-control font-mono" id="reg-nim"
+                            placeholder="Contoh: 103042400012" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reg-nama" class="form-label fw-medium">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="reg-nama" placeholder="Nama lengkap" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reg-prodi" class="form-label fw-medium">Program Studi</label>
+                        <input type="text" class="form-control" id="reg-prodi" placeholder="Contoh: S1 PJJ Informatika"
+                            required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reg-email" class="form-label fw-medium">Email</label>
+                        <input type="email" class="form-control" id="reg-email"
+                            placeholder="nama@student.telkomuniversity.ac.id" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reg-password" class="form-label fw-medium">Password</label>
+                        <input type="password" class="form-control" id="reg-password" placeholder="Password" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reg-confirm-password" class="form-label fw-medium">Konfirmasi Password</label>
+                        <input type="password" class="form-control" id="reg-confirm-password"
+                            placeholder="Ulangi password" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold py-2 mt-4">Register</button>
+            </form>
+
+            <div class="text-center mt-3 small">
+                <span class="text-muted">Sudah punya akun?</span>
+                <button type="button" id="link-to-login"
+                    class="btn btn-link p-0 align-baseline text-decoration-none fw-semibold"
+                    style="color: #0D6EFD;">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP (SHARED NAVBAR, TABS, & VIEWS 3-5) -->
+    <div id="view-main" class="d-none">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-libcloud shadow-sm">
+            <div class="container">
+                <span class="navbar-brand fw-bold mb-0 h5">The LibCloud - Perpustakaan Fakultas Informatika</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="ec2-status-badge" class="badge badge-ec2 px-3 py-2 rounded-pill">Status:
+                        Checking...</span>
+                    <button id="btn-logout" type="button" class="btn btn-outline-light btn-sm fw-medium">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container py-4">
+            <!-- Bootstrap Nav-Tabs -->
+            <ul class="nav nav-tabs mb-4" id="main-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-btn-books" type="button" data-tab="books">Books</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-btn-members" type="button" data-tab="members">Members</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-btn-borrowings" type="button"
+                        data-tab="borrowings">Borrowings</button>
+                </li>
+            </ul>
+
+            <div id="app-alert" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+            <!-- VIEW 3: TAB BOOKS -->
+            <section id="tab-books">
+                <!-- Summary KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="lib-card kpi-card kpi-card-primary rounded-3 p-3 h-100">
+                            <div class="text-muted small fw-medium">Total Buku</div>
+                            <div id="kpi-total-books" class="fs-3 fw-bold mt-1">0 Judul</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="lib-card kpi-card kpi-card-success rounded-3 p-3 h-100">
+                            <div class="text-muted small fw-medium">Anggota Aktif</div>
+                            <div id="kpi-active-members" class="fs-3 fw-bold mt-1">0 Anggota</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="lib-card kpi-card kpi-card-warning rounded-3 p-3 h-100">
+                            <div class="text-muted small fw-medium">Sedang Dipinjam</div>
+                            <div id="kpi-active-borrowings" class="fs-3 fw-bold mt-1">0 Peminjaman</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Tambah / Edit Buku -->
+                <div class="lib-card rounded-3 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 id="book-form-title" class="fw-semibold mb-0">Form Tambah / Edit Buku</h5>
+                        <span id="book-edit-badge" class="badge bg-warning text-dark d-none">Mode Edit</span>
+                    </div>
+                    <form id="book-form">
+                        <input type="hidden" id="book-edit-id" value="" />
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="book-isbn" class="form-label small fw-medium">ISBN</label>
+                                <input type="text" class="form-control font-mono" id="book-isbn"
+                                    placeholder="978-0262046305" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="book-judul" class="form-label small fw-medium">Judul</label>
+                                <input type="text" class="form-control" id="book-judul" placeholder="Judul buku"
+                                    required />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="book-penulis" class="form-label small fw-medium">Penulis</label>
+                                <input type="text" class="form-control" id="book-penulis" placeholder="Nama penulis"
+                                    required />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="book-kategori" class="form-label small fw-medium">Kategori</label>
+                                <input type="text" class="form-control" id="book-kategori"
+                                    placeholder="Contoh: Algoritma" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="book-rak" class="form-label small fw-medium">Lokasi Rak</label>
+                                <input type="text" class="form-control" id="book-rak" placeholder="Contoh: IF-A1"
+                                    required />
+                            </div>
+                            <div class="col-md-4">
+                                <label for="book-stok" class="form-label small fw-medium">Stok</label>
+                                <input type="number" min="0" class="form-control" id="book-stok" placeholder="0"
+                                    required />
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary fw-medium">+ Simpan Buku</button>
+                            <button type="button" id="btn-reset-book" class="btn btn-secondary fw-medium">Reset
+                                Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Inventaris Buku -->
+                <div class="lib-card rounded-3 p-4">
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-md-6">
+                            <h5 class="fw-semibold mb-0">Tabel Inventaris Buku</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="book-search" class="form-control"
+                                placeholder="Cari Judul / ISBN / Rak..." />
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <caption class="visually-hidden">Tabel Inventaris Buku</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Judul Buku</th>
+                                    <th scope="col">Rak</th>
+                                    <th scope="col">Stok</th>
+                                    <th scope="col" class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: TAB MEMBERS -->
+            <section id="tab-members" class="d-none">
+                <!-- Form Pendaftaran / Edit Anggota -->
+                <div class="lib-card rounded-3 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 id="member-form-title" class="fw-semibold mb-0">Form Pendaftaran / Edit Anggota</h5>
+                        <span id="member-edit-badge" class="badge bg-warning text-dark d-none">Mode Edit</span>
+                    </div>
+                    <form id="member-form">
+                        <input type="hidden" id="member-edit-id" value="" />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="member-nim" class="form-label small fw-medium">NIM / NIP</label>
+                                <input type="text" class="form-control font-mono" id="member-nim"
+                                    placeholder="103042400012" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="member-nama" class="form-label small fw-medium">Nama</label>
+                                <input type="text" class="form-control" id="member-nama" placeholder="Nama lengkap"
+                                    required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="member-prodi" class="form-label small fw-medium">Program Studi</label>
+                                <input type="text" class="form-control" id="member-prodi"
+                                    placeholder="S1 PJJ Informatika" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="member-role" class="form-label small fw-medium">Role</label>
+                                <select class="form-select" id="member-role" required>
+                                    <option value="Mahasiswa">Mahasiswa</option>
+                                    <option value="Dosen">Dosen</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="member-email" class="form-label small fw-medium">Email</label>
+                                <input type="email" class="form-control" id="member-email"
+                                    placeholder="nama@student.telkomuniversity.ac.id" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="member-status" class="form-label small fw-medium">Status</label>
+                                <select class="form-select" id="member-status" required>
+                                    <option value="Aktif">Aktif</option>
+                                    <option value="Nonaktif">Nonaktif</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary fw-medium">+ Simpan Anggota</button>
+                            <button type="button" id="btn-reset-member" class="btn btn-secondary fw-medium">Reset
+                                Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Daftar Anggota -->
+                <div class="lib-card rounded-3 p-4">
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-md-6">
+                            <h5 class="fw-semibold mb-0">Tabel Daftar Anggota</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="member-search" class="form-control"
+                                placeholder="Cari NIM / Nama Anggota..." />
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <caption class="visually-hidden">Tabel Daftar Anggota</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">NIM/NIP</th>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Prodi</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: TAB BORROWINGS -->
+            <section id="tab-borrowings" class="d-none">
+                <!-- Form Peminjaman Baru -->
+                <div class="lib-card rounded-3 p-4 mb-4">
+                    <h5 class="fw-semibold mb-3">Form Peminjaman Baru</h5>
+                    <form id="borrowing-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="borrow-member" class="form-label small fw-medium">Pilih Anggota
+                                    (Members)</label>
+                                <select class="form-select" id="borrow-member" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="borrow-book" class="form-label small fw-medium">Pilih Buku Tersedia
+                                    (Books)</label>
+                                <select class="form-select" id="borrow-book" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="borrow-date" class="form-label small fw-medium">Tgl Pinjam</label>
+                                <input type="date" class="form-control" id="borrow-date" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="borrow-due" class="form-label small fw-medium">Jatuh Tempo</label>
+                                <input type="date" class="form-control" id="borrow-due" required />
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary fw-medium">+ Catat Peminjaman (-1
+                                Stok)</button>
+                            <button type="button" id="btn-reset-borrowing"
+                                class="btn btn-secondary fw-medium">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Sirkulasi Aktif -->
+                <div class="lib-card rounded-3 p-4">
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-lg-4">
+                            <h5 class="fw-semibold mb-0">Tabel Sirkulasi Aktif</h5>
+                        </div>
+                        <div class="col-lg-3">
+                            <select id="borrowing-filter-status" class="form-select">
+                                <option value="Semua">Semua</option>
+                                <option value="Dipinjam">Dipinjam</option>
+                                <option value="Dikembalikan">Dikembalikan</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-5">
+                            <input type="text" id="borrowing-search" class="form-control"
+                                placeholder="Cari Peminjam / Judul..." />
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <caption class="visually-hidden">Tabel Sirkulasi Aktif</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Peminjam</th>
+                                    <th scope="col">Judul Buku (Rak)</th>
+                                    <th scope="col">Jatuh Tempo</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowings-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        const state = {
+            currentUser: null,
+            activeTab: 'books',
+            books: [],
+            members: [],
+            borrowings: []
+        };
+
+        const viewLogin = document.getElementById('view-login');
+        const viewRegister = document.getElementById('view-register');
+        const viewMain = document.getElementById('view-main');
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        function showAlert(elementId, message, type = 'danger') {
+            const el = document.getElementById(elementId);
+            el.className = `alert alert-${type} py-2 px-3 small`;
+            el.textContent = message;
+            el.classList.remove('d-none');
+        }
+
+        function hideAlert(elementId) {
+            const el = document.getElementById(elementId);
+            el.classList.add('d-none');
+            el.textContent = '';
+        }
+
+        function showView(viewName) {
+            viewLogin.classList.add('d-none');
+            viewLogin.classList.remove('d-flex');
+            viewRegister.classList.add('d-none');
+            viewRegister.classList.remove('d-flex');
+            viewMain.classList.add('d-none');
+
+            if (viewName === 'login') {
+                viewLogin.classList.remove('d-none');
+                viewLogin.classList.add('d-flex');
+            } else if (viewName === 'register') {
+                viewRegister.classList.remove('d-none');
+                viewRegister.classList.add('d-flex');
+            } else if (viewName === 'main') {
+                viewMain.classList.remove('d-none');
+            }
+        }
+
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('#main-tabs .nav-link').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.getElementById('tab-books').classList.toggle('d-none', tabName !== 'books');
+            document.getElementById('tab-members').classList.toggle('d-none', tabName !== 'members');
+            document.getElementById('tab-borrowings').classList.toggle('d-none', tabName !== 'borrowings');
+            hideAlert('app-alert');
+        }
+
+        async function apiRequest(url, options = {}) {
+            const config = {
+                headers: { 'Content-Type': 'application/json' },
+                ...options
+            };
+            const response = await fetch(url, config);
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || 'Terjadi kesalahan pada server.');
+            }
+            return data;
+        }
+
+        async function checkHealth() {
+            const badge = document.getElementById('ec2-status-badge');
+            try {
+                const res = await apiRequest('/api/health');
+                badge.textContent = `Status: ${res.message || 'AWS EC2 Connected'}`;
+                badge.classList.remove('bg-danger');
+                badge.classList.add('badge-ec2');
+            } catch {
+                badge.textContent = 'Status: Disconnected';
+                badge.classList.remove('badge-ec2');
+                badge.classList.add('bg-danger');
+            }
+        }
+
+        function formatDateInput(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function setDefaultBorrowingDates() {
+            const today = new Date();
+            const due = new Date(today);
+            due.setDate(due.getDate() + 7);
+            document.getElementById('borrow-date').value = formatDateInput(today);
+            document.getElementById('borrow-due').value = formatDateInput(due);
+        }
+
+        function updateKPIs() {
+            const totalBooks = state.books.length;
+            const activeMembers = state.members.filter((m) => m.status === 'Aktif').length;
+            const activeBorrowings = state.borrowings.filter((b) => b.status === 'Dipinjam').length;
+
+            document.getElementById('kpi-total-books').textContent = `${totalBooks} Judul`;
+            document.getElementById('kpi-active-members').textContent = `${activeMembers} Anggota`;
+            document.getElementById('kpi-active-borrowings').textContent = `${activeBorrowings} Peminjaman`;
+        }
+
+        function renderBooksTable() {
+            const query = document.getElementById('book-search').value.trim().toLowerCase();
+            const tbody = document.getElementById('books-table-body');
+            const filtered = state.books.filter((b) =>
+                b.judul.toLowerCase().includes(query) ||
+                b.isbn.toLowerCase().includes(query) ||
+                b.rak.toLowerCase().includes(query) ||
+                b.id.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Tidak ada data buku ditemukan.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((b) => `
+        <tr>
+          <td class="font-mono fw-semibold">${escapeHtml(b.id)}</td>
+          <td>
+            <div class="fw-semibold">${escapeHtml(b.judul)}</div>
+            <div class="small text-muted">
+              <span class="font-mono">${escapeHtml(b.isbn)}</span> &bull; ${escapeHtml(b.penulis)} &bull; ${escapeHtml(b.kategori)}
+            </div>
+          </td>
+          <td><span class="badge bg-light text-dark border">${escapeHtml(b.rak)}</span></td>
+          <td class="fw-semibold">${escapeHtml(b.stok)}</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-warning btn-sm me-1" data-action="edit-book" data-id="${escapeHtml(b.id)}">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" data-action="delete-book" data-id="${escapeHtml(b.id)}">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        function renderMembersTable() {
+            const query = document.getElementById('member-search').value.trim().toLowerCase();
+            const tbody = document.getElementById('members-table-body');
+            const filtered = state.members.filter((m) =>
+                m.nim_nip.toLowerCase().includes(query) ||
+                m.nama.toLowerCase().includes(query) ||
+                m.id.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Tidak ada data anggota ditemukan.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((m) => {
+                const badgeClass = m.status === 'Aktif' ? 'badge-aktif' : 'bg-secondary';
+                return `
+          <tr>
+            <td class="font-mono fw-semibold">${escapeHtml(m.id)}</td>
+            <td class="font-mono">${escapeHtml(m.nim_nip)}</td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(m.nama)}</div>
+              <div class="small text-muted">${escapeHtml(m.role)} &bull; ${escapeHtml(m.email)}</div>
+            </td>
+            <td>${escapeHtml(m.prodi)}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(m.status)}</span></td>
+            <td class="text-end text-nowrap">
+              <button type="button" class="btn btn-warning btn-sm me-1" data-action="edit-member" data-id="${escapeHtml(m.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-action="delete-member" data-id="${escapeHtml(m.id)}">Hapus</button>
+            </td>
+          </tr>
+        `;
+            }).join('');
+        }
+
+        function renderBorrowingDropdowns() {
+            const memberSelect = document.getElementById('borrow-member');
+            const bookSelect = document.getElementById('borrow-book');
+
+            const activeMembers = state.members.filter((m) => m.status === 'Aktif');
+            if (activeMembers.length === 0) {
+                memberSelect.innerHTML = '<option value="">Tidak ada anggota aktif</option>';
+            } else {
+                memberSelect.innerHTML = activeMembers
+                    .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.id)} - ${escapeHtml(m.nama)}</option>`)
+                    .join('');
+            }
+
+            const availableBooks = state.books.filter((b) => Number(b.stok) > 0);
+            if (availableBooks.length === 0) {
+                bookSelect.innerHTML = '<option value="">Tidak ada buku tersedia</option>';
+            } else {
+                bookSelect.innerHTML = availableBooks
+                    .map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.id)} - ${escapeHtml(b.judul)} (Stok: ${escapeHtml(b.stok)})</option>`)
+                    .join('');
+            }
+        }
+
+        function renderBorrowingsTable() {
+            const statusFilter = document.getElementById('borrowing-filter-status').value;
+            const query = document.getElementById('borrowing-search').value.trim().toLowerCase();
+            const tbody = document.getElementById('borrowings-table-body');
+
+            const filtered = state.borrowings.filter((br) => {
+                const matchesStatus = statusFilter === 'Semua' || br.status === statusFilter;
+                const matchesQuery =
+                    br.member_name.toLowerCase().includes(query) ||
+                    br.book_title.toLowerCase().includes(query) ||
+                    br.id.toLowerCase().includes(query);
+                return matchesStatus && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Tidak ada data sirkulasi ditemukan.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((br) => {
+                const isBorrowed = br.status === 'Dipinjam';
+                const statusBadge = isBorrowed
+                    ? '<span class="badge badge-dipinjam">Dipinjam</span>'
+                    : '<span class="badge badge-dikembalikan">Dikembalikan</span>';
+
+                const returnBtn = isBorrowed
+                    ? `<button type="button" class="btn btn-success btn-sm me-1" data-action="return-borrowing" data-id="${escapeHtml(br.id)}">Kembalikan (+1 Stok)</button>`
+                    : '';
+
+                return `
+          <tr>
+            <td class="font-mono fw-semibold">${escapeHtml(br.id)}</td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(br.member_name)}</div>
+              <div class="small text-muted font-mono">${escapeHtml(br.member_id)}</div>
+            </td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(br.book_title)} (${escapeHtml(br.book_rak)})</div>
+              <div class="small text-muted font-mono">${escapeHtml(br.book_id)} &bull; Pinjam: ${escapeHtml(br.tgl_pinjam)}</div>
+            </td>
+            <td class="font-mono">${escapeHtml(br.jatuh_tempo)}</td>
+            <td>${statusBadge}</td>
+            <td class="text-end text-nowrap">
+              ${returnBtn}
+              <button type="button" class="btn btn-danger btn-sm" data-action="delete-borrowing" data-id="${escapeHtml(br.id)}">Hapus</button>
+            </td>
+          </tr>
+        `;
+            }).join('');
+        }
+
+        async function refreshAllData() {
+            const [booksData, membersData, borrowingsData] = await Promise.all([
+                apiRequest('/api/books'),
+                apiRequest('/api/members'),
+                apiRequest('/api/borrowings')
+            ]);
+
+            state.books = booksData;
+            state.members = membersData;
+            state.borrowings = borrowingsData;
+
+            updateKPIs();
+            renderBooksTable();
+            renderMembersTable();
+            renderBorrowingDropdowns();
+            renderBorrowingsTable();
+        }
+
+        function resetBookForm() {
+            document.getElementById('book-form').reset();
+            document.getElementById('book-edit-id').value = '';
+            document.getElementById('book-edit-badge').classList.add('d-none');
+        }
+
+        function editBook(bookId) {
+            const book = state.books.find((b) => b.id === bookId);
+            if (!book) return;
+            document.getElementById('book-edit-id').value = book.id;
+            document.getElementById('book-isbn').value = book.isbn;
+            document.getElementById('book-judul').value = book.judul;
+            document.getElementById('book-penulis').value = book.penulis;
+            document.getElementById('book-kategori').value = book.kategori;
+            document.getElementById('book-rak').value = book.rak;
+            document.getElementById('book-stok').value = book.stok;
+            document.getElementById('book-edit-badge').classList.remove('d-none');
+            document.getElementById('book-isbn').focus();
+        }
+
+        async function deleteBook(bookId) {
+            try {
+                await apiRequest(`/api/books/${encodeURIComponent(bookId)}`, { method: 'DELETE' });
+                if (document.getElementById('book-edit-id').value === bookId) {
+                    resetBookForm();
+                }
+                await refreshAllData();
+                showAlert('app-alert', `Buku ${bookId} berhasil dihapus.`, 'success');
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        }
+
+        function resetMemberForm() {
+            document.getElementById('member-form').reset();
+            document.getElementById('member-edit-id').value = '';
+            document.getElementById('member-edit-badge').classList.add('d-none');
+        }
+
+        function editMember(memberId) {
+            const member = state.members.find((m) => m.id === memberId);
+            if (!member) return;
+            document.getElementById('member-edit-id').value = member.id;
+            document.getElementById('member-nim').value = member.nim_nip;
+            document.getElementById('member-nama').value = member.nama;
+            document.getElementById('member-prodi').value = member.prodi;
+            document.getElementById('member-role').value = member.role;
+            document.getElementById('member-email').value = member.email;
+            document.getElementById('member-status').value = member.status;
+            document.getElementById('member-edit-badge').classList.remove('d-none');
+            document.getElementById('member-nim').focus();
+        }
+
+        async function deleteMember(memberId) {
+            try {
+                await apiRequest(`/api/members/${encodeURIComponent(memberId)}`, { method: 'DELETE' });
+                if (document.getElementById('member-edit-id').value === memberId) {
+                    resetMemberForm();
+                }
+                await refreshAllData();
+                showAlert('app-alert', `Anggota ${memberId} berhasil dihapus.`, 'success');
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        }
+
+        async function returnBorrowing(borrowingId) {
+            try {
+                await apiRequest(`/api/borrowings/${encodeURIComponent(borrowingId)}/return`, { method: 'PUT' });
+                await refreshAllData();
+                showAlert('app-alert', `Peminjaman ${borrowingId} dikembalikan (+1 Stok).`, 'success');
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        }
+
+        async function deleteBorrowing(borrowingId) {
+            try {
+                await apiRequest(`/api/borrowings/${encodeURIComponent(borrowingId)}`, { method: 'DELETE' });
+                await refreshAllData();
+                showAlert('app-alert', `Data peminjaman ${borrowingId} berhasil dihapus.`, 'success');
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        }
+
+        // Navigation & Auth Event Listeners
+        document.getElementById('link-to-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            hideAlert('login-alert');
+            hideAlert('register-alert');
+            showView('register');
+        });
+
+        document.getElementById('link-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            hideAlert('login-alert');
+            hideAlert('register-alert');
+            showView('login');
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert('login-alert');
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const res = await apiRequest('/api/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ identifier, password })
+                });
+                state.currentUser = res.user;
+                showView('main');
+                switchTab('books');
+                setDefaultBorrowingDates();
+                await Promise.all([checkHealth(), refreshAllData()]);
+            } catch (err) {
+                showAlert('login-alert', err.message, 'danger');
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert('register-alert');
+
+            const payload = {
+                nim_nip: document.getElementById('reg-nim').value.trim(),
+                nama: document.getElementById('reg-nama').value.trim(),
+                prodi: document.getElementById('reg-prodi').value.trim(),
+                email: document.getElementById('reg-email').value.trim(),
+                password: document.getElementById('reg-password').value,
+                confirm_password: document.getElementById('reg-confirm-password').value
+            };
+
+            if (payload.password !== payload.confirm_password) {
+                showAlert('register-alert', 'Password dan Konfirmasi Password tidak sama.', 'danger');
+                return;
+            }
+
+            try {
+                await apiRequest('/api/register', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                document.getElementById('register-form').reset();
+                showView('login');
+                showAlert('login-alert', 'Registrasi berhasil! Silakan login dengan Email atau NIM Anda.', 'success');
+            } catch (err) {
+                showAlert('register-alert', err.message, 'danger');
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            state.currentUser = null;
+            document.getElementById('login-form').reset();
+            hideAlert('login-alert');
+            hideAlert('app-alert');
+            showView('login');
+        });
+
+        // Tab Navigation
+        document.querySelectorAll('#main-tabs .nav-link').forEach((btn) => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Books Form & Search
+        document.getElementById('book-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('book-edit-id').value;
+            const payload = {
+                isbn: document.getElementById('book-isbn').value.trim(),
+                judul: document.getElementById('book-judul').value.trim(),
+                penulis: document.getElementById('book-penulis').value.trim(),
+                kategori: document.getElementById('book-kategori').value.trim(),
+                rak: document.getElementById('book-rak').value.trim(),
+                stok: Number(document.getElementById('book-stok').value)
+            };
+
+            try {
+                if (editId) {
+                    await apiRequest(`/api/books/${encodeURIComponent(editId)}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    showAlert('app-alert', `Buku ${editId} berhasil diperbarui.`, 'success');
+                } else {
+                    const created = await apiRequest('/api/books', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    showAlert('app-alert', `Buku ${created.id} berhasil ditambahkan.`, 'success');
+                }
+                resetBookForm();
+                await refreshAllData();
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        });
+
+        document.getElementById('btn-reset-book').addEventListener('click', resetBookForm);
+        document.getElementById('book-search').addEventListener('input', renderBooksTable);
+
+        // Members Form & Search
+        document.getElementById('member-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('member-edit-id').value;
+            const payload = {
+                nim_nip: document.getElementById('member-nim').value.trim(),
+                nama: document.getElementById('member-nama').value.trim(),
+                prodi: document.getElementById('member-prodi').value.trim(),
+                role: document.getElementById('member-role').value,
+                email: document.getElementById('member-email').value.trim(),
+                status: document.getElementById('member-status').value
+            };
+
+            try {
+                if (editId) {
+                    await apiRequest(`/api/members/${encodeURIComponent(editId)}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    showAlert('app-alert', `Anggota ${editId} berhasil diperbarui.`, 'success');
+                } else {
+                    const created = await apiRequest('/api/members', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    showAlert('app-alert', `Anggota ${created.id} berhasil ditambahkan.`, 'success');
+                }
+                resetMemberForm();
+                await refreshAllData();
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        });
+
+        document.getElementById('btn-reset-member').addEventListener('click', resetMemberForm);
+        document.getElementById('member-search').addEventListener('input', renderMembersTable);
+
+        // Borrowings Form, Filter & Search
+        document.getElementById('borrowing-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                member_id: document.getElementById('borrow-member').value,
+                book_id: document.getElementById('borrow-book').value,
+                tgl_pinjam: document.getElementById('borrow-date').value,
+                jatuh_tempo: document.getElementById('borrow-due').value
+            };
+
+            try {
+                const created = await apiRequest('/api/borrowings', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                setDefaultBorrowingDates();
+                await refreshAllData();
+                showAlert('app-alert', `Peminjaman ${created.id} berhasil dicatat (-1 Stok).`, 'success');
+            } catch (err) {
+                showAlert('app-alert', err.message, 'danger');
+            }
+        });
+
+        document.getElementById('btn-reset-borrowing').addEventListener('click', () => {
+            document.getElementById('borrowing-form').reset();
+            setDefaultBorrowingDates();
+            renderBorrowingDropdowns();
+        });
+
+        document.getElementById('borrowing-filter-status').addEventListener('change', renderBorrowingsTable);
+        document.getElementById('borrowing-search').addEventListener('input', renderBorrowingsTable);
+
+        // Delegated table action listeners
+        document.getElementById('books-table-body').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const { action, id } = btn.dataset;
+            if (action === 'edit-book') editBook(id);
+            if (action === 'delete-book') deleteBook(id);
+        });
+
+        document.getElementById('members-table-body').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const { action, id } = btn.dataset;
+            if (action === 'edit-member') editMember(id);
+            if (action === 'delete-member') deleteMember(id);
+        });
+
+        document.getElementById('borrowings-table-body').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const { action, id } = btn.dataset;
+            if (action === 'return-borrowing') returnBorrowing(id);
+            if (action === 'delete-borrowing') deleteBorrowing(id);
+        });
+
+        // Initial View
+        showView('login');
+    </script>
+</body>
+
+</html>
